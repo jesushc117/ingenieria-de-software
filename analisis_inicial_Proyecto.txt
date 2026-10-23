@@ -1,0 +1,64 @@
+Proyecto: 
+
+aplicación - complejo, pagina/aplicacion web - mas sencillo y de fácil acceso pero posibles problemas de red, solucionable?
+
+UBICACION: istmo de Tehuantepec, taller central y producción en hornos de las socias
+
+ENTREGAS: nacional, la pagina/aplicacion asignara automáticamente los pedidos a los repartidores dependiendo de la zona y si se encuentra libre
+
+Pedidos: los pedidos se encolan por orden de llegada, a menos que se solicite de urgencia
+
+- Pedidos de Urgencia las autoriza el administrador, por lo que el cliente necesita una forma de comunicarse con el admin para hacer el pedido
+
+Clientes: pueden hacer pedidos pequeños y grandes, costo de envió dependiendo de la cantidad de paquetes pedidos
+
+INTERESES: dependiendo de si es un cliente habitual o nuevo los créditos generan interés por atraso de pago, entre mas habitual sea el cliente se le disminuyen los intereses.
+
+flujo de trabajo: registro, pagina de pedidos, 
+
+- 38 socias productoras: liquidación, producción asignada
+	+ Posibles problemas: poca experiencia con aplicaciones
+	- pos sol: interfaz intuitiva y fácil de usar
+
+- 4 personas en oficina:
+	- Administradora general: ventas, cobranza, producción
+	- Auxiliares: registro de pedidos y pagos
+	- Encargada de producción: conocer cantidad de 	producción y asignar a socias
+	- Contador externo: solo ver, ventas y cobros del periodo
+
+- 3 repartidores: ruta de entrega y registro de entrega
+	+ Posibles problemas: conexión intermitente, ruta
+	- pos sol: guardar la hora de entrega hasta poder acceder a internet para actualizar, acceso sin internet
+
+- 120 clientes aprox
+
+- clientes mayoristas: pedidos y saldo 
+
+Posibles preguntas al cliente:
+
+- los clientes mayoristas vienen incluidos en la cantidad de clientes aproximados o son aparte o todos son clientes mayoristas?
+
+- cuantos clientes mayoristas al dia ? - para gestionar las entregas 
+- si un cliente nuevo pide por mayoreo, se tiene que dar un pago inicial?- si es arriba de 12 paq., 10% de paga inicial
+- en cuantos pedidos se puede considerar un cliente como habitual?- 10 pedidos, se puede definir como una función
+
++ que presentaciones venden? - para el catalogo ---> los productos o presentaciones debemos agregarlo nosotros
+
+- cual es la cantidad de pedidos diarios? - para dividir las entregas entre los repartidores
+
++ quien puede cancelar pedidos, corregir cantidades y autorizar urgencias? ---> los clientes pueden cancelar pedidos o corregir cantidades solo hasta una hora antes de cumplirse las 24 horas de anticipo, solo el administrador puede autorizar las urgencias después de comunicarse el cliente con este mismo
+
+- como se define la capacidad por socia y que pasa si no cumple?
+- como se gestionan entregas parciales, rechazos y devoluciones?
+- que comprobantes de entrega considera suficientes el cliente?
+- como se calcula exactamente el saldo a crédito y el pago por paquete? -
+- que usuarios requieren operación sin conexión y durante cuanto tiempo?
+
+
++ los créditos generan intereses? ---> si es un cliente nuevo si se genera un pequeño interés por atraso de pago, si es un cliente habitual con buen historial ya no le genera intereses
+
+- todos los clientes tienen los mismos créditos incluso los clientes mayoristas?
+
++ quien se encarga de asignar los pedidos a los repartidores, es automatico, o lo asigna la administradora, si es automatico como se repartiría? ---> se asignaría automáticamente y por zonas, se busca al repartidor que se encuentre libre y se envia,
+
+- cual es la cantidad maxima o minima de productos que puede llevar un repartidor por viaje?
