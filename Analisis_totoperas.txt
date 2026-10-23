@@ -1,0 +1,101 @@
+Organización del proyecto de inicio a fin
+
+1. Definir la visión y los usuarios
+
+Explicar:
+
+- Qué se hará: una plataforma web para registrar pedidos y organizar la producción de la Cooperativa Totoperas del Istmo.
+- A quién se ayudará: administradora, encargada de producción, auxiliar de oficina, socias, repartidores, clientes mayoristas y contador.
+- Qué problema resolverá: pedidos extraviados o incompletos, producción mal calculada, saldos desordenados y entregas sin comprobante.
+- Objetivo: centralizar la información y reducir errores.
+
+Estos son los usuarios del sistema completo; no significa que todos tendrán funciones terminadas en la v0.1.0.
+
+2. Revisar la viabilidad y acordar las tecnologías
+
+Evaluar el tiempo, las habilidades del equipo, las herramientas disponibles y cómo se desplegará la versión de prueba.
+
+- HTML y CSS para la estructura y el diseño de las páginas. (Si necesitan interacción en el navegador, probablemente también usarán JavaScript; confírmenlo con el profesor).
+- Java para el servidor y la lógica del sistema.
+- MySQL para almacenar los datos.
+- Repositorio GitHub del curso para guardar el código y la documentación, y coordinar los cambios del equipo.
+- Ambiente de pruebas en internet para que el profesor pueda acceder a la v0.1.0.
+
+Java puede recibir los datos que la persona captura en la página, aplicar las reglas del negocio, consultar o actualizar MySQL y devolver el resultado a la página. Es mejor documentar y ejecutar las reglas principales , como el precio según el tipo de cliente, en una parte definida del backend, y usar la base de datos para guardar los datos y proteger su consistencia.
+
+La parte de conexión no es “solo llamar a la base de datos”: debemos diseñar qué información se envía, cómo se valida, qué pasa si falla la conexión y qué respuesta recibe el usuario.
+
+3. Crear el backlog y el plan de releases
+
+Hacer una lista priorizada con historias de usuario, criterios de aceptación y versión prevista.
+
+Poner en la v0.1.0 solo las funciones del flujo mínimo:
+
+1. Iniciar sesión como auxiliar.
+2. Registrar un pedido para un cliente existente con dos productos.
+3. Calcular el total según el tipo de cliente.
+4. Consultar la producción necesaria para la fecha de entrega.
+5. Consultar el pedido y su estado como administradora.
+
+Otros módulos: entregas con comprobante, cobranza, pagos a socias, inventario y reportes, se documentan y diseñan para la Fase 2.
+
+4. Especificar y validar los requisitos
+
+Preparar el SRS con requisitos funcionales y de calidad, y revísar con el profe, quien representa a la cooperativa. Incluir, por ejemplo, reglas de precios, anticipación de pedidos, crédito, acceso por roles y uso en celulares básicos.
+
+Sobre el requisito de usar la página con internet inestable: el anteproyecto dice que debe funcionar con conexión intermitente, sobre todo para repartidores y socias, pero no detalla exactamente qué debe poder hacerse sin conexión. Definir con el profesor si se espera que la página siga funcionando sin internet o si basta con que tolere cortes y permita reintentar. No prometan funcionamiento sin conexión hasta acordar qué datos y operaciones tendría que guardar el dispositivo.
+
+5. Diseñar la base de datos y la aplicación
+
+Para el flujo de la v0.1.0, diseñen al menos estas entidades:
+
+- Usuarios y roles.
+- Clientes y tipo de cliente.
+- Productos y precios.
+- Pedidos.
+- Detalles de pedido: producto, cantidad y precio aplicado.
+
+Diseñar también las entidades futuras, por ejemplo: socias, capacidad diaria, entregas y pagos para los modelos del sistema completo. La base de datos no consiste únicamente en “rellenarla”: hay que definir tablas, campos, relaciones, restricciones y datos ficticios de prueba.
+
+Preparar además los diagramas solicitados: dominio, datos, estados, arquitectura, componentes, secuencia y despliegue. Registrar las decisiones técnicas importantes en ADR.
+
+6. Hacer el prototipo visual
+
+Diseñen una maqueta navegable y evalúenla con usuarios. Para el flujo mínimo, muestren las pantallas de inicio de sesión, registro de pedido, total calculado, consulta de producción y vista administrativa.
+
+El prototipo sirve para revisar el aspecto y recorrido antes de terminar la programación; no sustituye a la aplicación funcional.
+
+7. Programar la v0.1.0
+
+Construir las páginas, el backend en Java y la conexión a MySQL para que el flujo acordado funcione de principio a fin con datos ficticios. Hacerlo usable en pantalla pequeña y con formularios sencillos, como pide el anteproyecto.
+
+No incluir en esta versión el sistema completo de entregas, cobranza, pagos, inventario o reportes, salvo que el profesor acuerde un cambio de alcance.
+
+8. Preparar el cronograma, probar y entregar
+
+Usar el documento “Cronograma y entregables por sprint” para repartir tareas y fechas. El anteproyecto establece sprints de dos semanas con una revisión al cierre de cada sprint. En cada ciclo podemos planear, construir, revisar y corregir una parte del producto.
+
+Probar el flujo con los casos de aceptación, anoten defectos y atenderlos. Al final, entregar en el repositorio del curso:
+
+1. Visión y estudio de viabilidad.
+2. Backlog priorizado e historias de usuario.
+3. SRS validado.
+4. Plan y casos de prueba.
+5. Modelos de análisis y diseño, y ADR.
+6. Prototipo evaluado.
+7. Código y release v0.1.0 desplegada en el ambiente de pruebas.
+8. Registro de incidencias y paquete de transferencia para la Fase 2.
+
+Qué debe llevar la documentación?
+
+Pueden organizar la carpeta de documentos así:
+
+- Visión y viabilidad: propósito, usuarios, problema, alcance, restricciones, herramientas y riesgos.
+- Backlog y releases: prioridades, historias, criterios de aceptación y versión objetivo.
+- SRS: introducción y alcance, usuarios, requisitos funcionales, requisitos de calidad, reglas de negocio, interfaces, restricciones y criterios de aceptación.
+- Diseño: diagramas, modelo de datos y ADR.
+- Prototipo: enlace, pantallas y comentarios de evaluación.
+- Pruebas: plan, casos, resultados e incidencias.
+- Cronograma: sprints, responsables, tareas y revisiones.
+- Entrega y transferencia: instrucciones para acceder a la versión de prueba, estado conocido del producto y trabajo pendiente para la Fase 2.
+
