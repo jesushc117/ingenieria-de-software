@@ -1,0 +1,60 @@
+@startuml proceso-as-is
+' Figura 3.1. Proceso actual (as-is) de la Cooperativa Totoperas del Istmo
+' Diagrama de actividades UML 2.5.1 con particiones (carriles) por rol.
+' Fuentes: anteproyecto, sección 3.1 y entrevista con el cliente del 18/11/2026 (Anexo A).
+' Las marcas [P1] a [P7] señalan dónde se presentan los problemas actuales (ver tabla 3.5).
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #1F3A5F
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #1F3A5F
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleFontSize 14
+
+|Cliente|
+start
+:Envía su pedido\npor WhatsApp\no por llamada;
+
+|Auxiliar de oficina|
+:Recibe el mensaje\no la llamada;
+:Anota el pedido\nen la libreta\n<color:#B00020>**[P1]**</color>;
+:Calcula el total a mano\ncon el precio de su\ntipo de cliente\n<color:#B00020>**[P2]**</color>;
+if (¿Entrega en menos\nde 24 horas?) then (sí)
+  |Administradora|
+  if (¿Autoriza el\npedido urgente?) then (no)
+    |Auxiliar de oficina|
+    :Avisa al cliente\nque no se atiende;
+    stop
+  else (sí)
+  endif
+else (no)
+endif
+|Auxiliar de oficina|
+:Copia el pedido a la\nhoja de cálculo;
+
+|Encargada de producción|
+:Suma a mano los\npedidos de cada fecha\n<color:#B00020>**[P3]**</color>;
+:Reparte cantidades\nentre las socias\npor teléfono o mensaje\n<color:#B00020>**[P4]**</color>;
+
+|Socia productora|
+:Hornea los paquetes\ny los entrega\nen el taller;
+
+|Encargada de producción|
+:Recibe y cuenta\nlos paquetes;\nanota la merma;
+
+fork
+  |Repartidor|
+  :Lleva los pedidos\na los clientes\n<color:#B00020>**[P5]**</color>;
+  :Cobra o anota\nla venta a crédito;
+fork again
+  |Administradora|
+  :Calcula a mano la\nliquidación semanal\nde cada socia\n<color:#B00020>**[P6]**</color>;
+end fork
+
+|Auxiliar de oficina|
+:Registra pagos y saldos\nen la hoja de cálculo\n<color:#B00020>**[P7]**</color>;
+stop
+@enduml
