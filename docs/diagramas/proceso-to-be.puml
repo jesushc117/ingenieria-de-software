@@ -1,0 +1,72 @@
+@startuml proceso-to-be
+' Figura 3.2. Proceso futuro (to-be) de la Cooperativa Totoperas del Istmo con SisTopos
+' Diagrama de actividades UML 2.5.1 con particiones (carriles) por rol.
+' Mismo flujo que el proceso actual (docs/diagramas/proceso-as-is.puml).
+' Las marcas (P1) a (P7) indican el punto de dolor del as-is que resuelve cada paso.
+' Pasos en azul: Release v0.1.0 (Must). Pasos en gris: Fase 2 (Should/Could).
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #1F3A5F
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #1F3A5F
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleFontSize 14
+
+|Cliente|
+start
+:Envía su pedido\npor WhatsApp\no por llamada;
+
+|Auxiliar de oficina|
+:Inicia sesión\nen SisTopos;
+:Captura el pedido:\ncliente, partidas\ny fecha de entrega\n<color:#1F6F3F>**(P1)**</color>;
+
+|SisTopos|
+:Calcula importes y total\ncon el precio del\ntipo de cliente\n<color:#1F6F3F>**(P2)**</color>;
+if () then ([entrega en 24 h o más])
+else ([entrega en menos de 24 h])
+  |Administradora|
+  if () then ([no autoriza])
+    |SisTopos|
+    :Rechaza el pedido\ny registra el motivo;
+    |Auxiliar de oficina|
+    :Avisa al cliente\nque no se atiende;
+    stop
+  else ([autoriza])
+    |Administradora|
+    :Autoriza el pedido\nurgente en SisTopos;
+  endif
+endif
+|SisTopos|
+:Guarda el pedido\ncon estado Confirmado;
+:Calcula la producción\nrequerida por fecha\ny presentación\n<color:#1F6F3F>**(P3)**</color>;
+
+|Encargada de producción|
+:Consulta la producción\nrequerida del día;
+
+|SisTopos|
+#EEEEEE:Asigna la producción a\nlas socias sin rebasar\nsu capacidad\n<color:#1F6F3F>**(P4)**</color> //Fase 2//;
+
+|Socia productora|
+:Consulta lo que le\ntocó, hornea y entrega\nen el taller;
+
+|Encargada de producción|
+:Recibe, cuenta y\nregistra la merma;
+
+fork
+  |Repartidor|
+  #EEEEEE:Registra la entrega con\nfoto o nombre y los\nrechazos con motivo\n<color:#1F6F3F>**(P5)**</color> //Fase 2//;
+fork again
+  |SisTopos|
+  #EEEEEE:Calcula la liquidación\nsemanal de cada socia\n<color:#1F6F3F>**(P6)**</color> //Fase 2//;
+end fork
+
+|Auxiliar de oficina|
+#EEEEEE:Registra pagos;\nSisTopos actualiza\nel saldo del cliente\n<color:#1F6F3F>**(P7)**</color> //Fase 2//;
+
+|Administradora|
+:Consulta pedidos,\nproducción y saldos;
+stop
+@enduml
