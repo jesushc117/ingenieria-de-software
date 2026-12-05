@@ -1,0 +1,43 @@
+@startuml casos-de-uso
+' Figura 4.2. Diagrama de casos de uso de SisTopos (flujo núcleo y Fase 2)
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam usecaseBorderColor #1F3A5F
+skinparam rectangleBorderColor #1F3A5F
+skinparam actorBorderColor #1F3A5F
+actor "Auxiliar de oficina" as AUX
+actor "Administradora" as ADM
+actor "Encargada de producción" as ENC
+actor "Repartidor" as REP
+actor "Cliente" as CLI
+rectangle "SisTopos" {
+  usecase "CU-01 Iniciar sesión" as CU01
+  usecase "CU-02 Registrar cliente" as CU02
+  usecase "CU-03 Registrar pedido" as CU03
+  usecase "CU-04 Autorizar pedido urgente" as CU04
+  usecase "CU-05 Consultar pedido" as CU05
+  usecase "CU-06 Consultar producción\nrequerida" as CU06
+  usecase "CU-07 Administrar catálogo\ny precios" as CU07
+  usecase "CU-08 Registrar entrega\n(Fase 2)" as CU08
+  usecase "CU-09 Registrarse como cliente\n(Fase 2)" as CU09
+  usecase "Buscar cliente" as BUS
+}
+AUX --> CU01
+AUX --> CU02
+AUX --> CU03
+AUX --> CU05
+ADM --> CU01
+ADM --> CU04
+ADM --> CU05
+ADM --> CU07
+ENC --> CU01
+ENC --> CU06
+REP --> CU01
+REP --> CU08
+CLI --> CU09
+CU02 ..> BUS : <<include>>
+CU03 ..> BUS : <<include>>
+@enduml
