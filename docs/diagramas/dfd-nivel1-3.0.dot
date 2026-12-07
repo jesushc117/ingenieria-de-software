@@ -1,0 +1,33 @@
+digraph nivel1 {
+  graph [rankdir=LR, splines=true, nodesep=0.5, ranksep=1.0, fontname="DejaVu Sans", pad=0.3, label=<<b>DFD nivel 1 · Proceso 3.0 Registrar pedidos</b>>, labelloc=t, fontsize=16];
+  node  [fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowsize=0.7];
+  AUX [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Auxiliar de oficina</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  ADM [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Administradora general</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  P31 [shape=plain, label=<<table style="rounded" border="1.5" cellborder="0" cellspacing="0" cellpadding="5" bgcolor="#E6EEF9"><tr><td sides="B" border="1"><b>3.1</b></td></tr><tr><td>Validar cliente<br/>y crédito</td></tr></table>>];
+  P32 [shape=plain, label=<<table style="rounded" border="1.5" cellborder="0" cellspacing="0" cellpadding="5" bgcolor="#E6EEF9"><tr><td sides="B" border="1"><b>3.2</b></td></tr><tr><td>Validar fecha<br/>de entrega</td></tr></table>>];
+  P33 [shape=plain, label=<<table style="rounded" border="1.5" cellborder="0" cellspacing="0" cellpadding="5" bgcolor="#E6EEF9"><tr><td sides="B" border="1"><b>3.3</b></td></tr><tr><td>Calcular<br/>importes</td></tr></table>>];
+  P34 [shape=plain, label=<<table style="rounded" border="1.5" cellborder="0" cellspacing="0" cellpadding="5" bgcolor="#E6EEF9"><tr><td sides="B" border="1"><b>3.4</b></td></tr><tr><td>Guardar<br/>pedido</td></tr></table>>];
+  P35 [shape=plain, label=<<table style="rounded" border="1.5" cellborder="0" cellspacing="0" cellpadding="5" bgcolor="#E6EEF9"><tr><td sides="B" border="1"><b>3.5</b></td></tr><tr><td>Consultar y cambiar<br/>estado</td></tr></table>>];
+  D2 [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#FFF8E5"><tr><td sides="TBLR"><b>D2</b></td><td sides="TB" width="110" align="left">Productos y precios</td></tr></table>>];
+  D3 [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#FFF8E5"><tr><td sides="TBLR"><b>D3</b></td><td sides="TB" width="110" align="left">Clientes</td></tr></table>>];
+  D4 [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#FFF8E5"><tr><td sides="TBLR"><b>D4</b></td><td sides="TB" width="110" align="left">Pedidos</td></tr></table>>];
+  D6 [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5" bgcolor="#FFF8E5"><tr><td sides="TBLR"><b>D6</b></td><td sides="TB" width="110" align="left">Movimientos de cuenta</td></tr></table>>];
+  AUX -> P31 [label="datos del pedido"];
+  D3 -> P31 [label="tipo y límite de crédito"];
+  D6 -> P31 [label="saldo del cliente"];
+  ADM -> P31 [label="autorización"];
+  P31 -> P32 [label="pedido con cliente válido"];
+  ADM -> P32 [label="autorización"];
+  P32 -> P33 [label="pedido con fecha válida"];
+  D2 -> P33 [label="precio vigente"];
+  P33 -> P34 [label="pedido valorado"];
+  P34 -> D4 [label="pedido"];
+  P34 -> AUX [label="confirmación de pedido"];
+  P31 -> AUX [label="confirmación de pedido"];
+  P32 -> AUX [label="confirmación de pedido"];
+  AUX -> P35 [label="cambio de estado"];
+  D4 -> P35 [label="pedido registrado"];
+  P35 -> D4 [label="pedido"];
+  P35 -> ADM [label="estado de pedidos"];
+}

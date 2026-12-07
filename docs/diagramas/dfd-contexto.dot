@@ -1,0 +1,42 @@
+digraph contexto {
+  graph [rankdir=TB, splines=true, nodesep=0.5, ranksep=1.3, fontname="DejaVu Sans", pad=0.3, label=<<b>DFD de contexto · SisTopos (Cooperativa Totoperas del Istmo)</b>>, labelloc=t, fontsize=16];
+  node  [fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333", arrowsize=0.7];
+  CLI [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Cliente mayorista</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  AUX [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Auxiliar de oficina</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  ADM [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Administradora general</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  ENC [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Encargada de producción</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  SOC [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Socia</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  REP [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Repartidor</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  CON [shape=plain, label=<<table border="0" cellspacing="0" cellpadding="0"><tr><td><table border="1.5" cellborder="0" cellpadding="7" bgcolor="#F2F2F2"><tr><td><b>Contador externo</b></td></tr></table></td><td width="4" bgcolor="#888888"></td></tr><tr><td height="4" bgcolor="#888888"></td><td bgcolor="#888888"></td></tr></table>>];
+  P0 [shape=plain, label=<<table style="rounded" border="1.5" cellborder="0" cellspacing="0" cellpadding="5" bgcolor="#E6EEF9"><tr><td sides="B" border="1"><b>0</b></td></tr><tr><td><b>SisTopos</b><br/>Sistema de pedidos, producción<br/>y cobranza</td></tr></table>>];
+  {rank=min; ADM; AUX; CLI;}
+  {rank=max; ENC; SOC; REP; CON;}
+  CLI -> P0 [label="solicitud de cuenta"];
+  CLI -> P0 [label="respuesta de registro", dir=back];
+  CLI -> P0 [label="estado de cuenta", dir=back];
+  AUX -> P0 [label="datos del pedido"];
+  AUX -> P0 [label="datos de cliente"];
+  AUX -> P0 [label="cambio de estado"];
+  AUX -> P0 [label="pago de cliente"];
+  AUX -> P0 [label="confirmación de pedido", dir=back];
+  ADM -> P0 [label="datos de usuario"];
+  ADM -> P0 [label="aprobación de cuenta"];
+  ADM -> P0 [label="datos de catálogo"];
+  ADM -> P0 [label="datos de cliente"];
+  ADM -> P0 [label="autorización"];
+  ADM -> P0 [label="reasignación de repartidor"];
+  ADM -> P0 [label="estado de pedidos", dir=back];
+  ADM -> P0 [label="alerta de crédito", dir=back];
+  ADM -> P0 [label="reportes", dir=back];
+  P0 -> ENC [label="capacidad de socia", dir=back];
+  P0 -> ENC [label="movimiento de insumo", dir=back];
+  P0 -> ENC [label="producción requerida"];
+  P0 -> ENC [label="alerta de insumo"];
+  P0 -> SOC [label="producción asignada"];
+  P0 -> SOC [label="liquidación semanal"];
+  P0 -> REP [label="registro de entrega", dir=back];
+  P0 -> REP [label="registro de rechazo", dir=back];
+  P0 -> REP [label="ruta del día"];
+  P0 -> CON [label="ventas y cobros"];
+}
