@@ -1,0 +1,237 @@
+@startuml er-sistopos
+' Modelo entidad-relación de SisTopos en notación pata de gallo (Information Engineering)
+' Fuente editable. Generar: java -jar plantuml.jar -tpng er-sistopos.puml
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 11
+skinparam entityBackgroundColor #FFFFFF
+skinparam entityBorderColor #1F3A5F
+skinparam ArrowColor #333333
+left to right direction
+
+package "D1 Usuarios · D5 Socias" #EEF3FA {
+entity rol {
+  *id_rol : PK
+  --
+  nombre
+}
+entity usuario {
+  *id_usuario : PK
+  --
+  id_rol : FK
+  nombre
+  correo (opc.)
+  telefono (opc.)
+  contrasena_hash
+  activo
+}
+entity socia {
+  *id_usuario : PK, FK
+  --
+  capacidad_diaria
+}
+entity repartidor {
+  *id_usuario : PK, FK
+  --
+  id_zona : FK
+  capacidad_caja
+}
+}
+package "D3 Clientes" #EEF7F0 {
+entity zona {
+  *id_zona : PK
+  --
+  nombre
+}
+entity tipo_cliente {
+  *id_tipo : PK
+  --
+  nombre
+}
+entity cliente {
+  *id_cliente : PK
+  --
+  id_tipo : FK
+  id_zona : FK
+  id_usuario : FK (opc.)
+  tipo_persona
+  nombre_razon_social
+  rfc (opc.)
+  telefono
+  correo
+  direccion_entrega
+  limite_credito_paquetes
+  dias_credito
+  activo
+}
+entity deposito {
+  *id_deposito : PK
+  --
+  id_cliente : FK
+  monto
+  fecha_deposito
+  fecha_devolucion (opc.)
+}
+}
+package "D2 Productos y precios" #FFF8E5 {
+entity producto {
+  *id_producto : PK
+  --
+  nombre
+  activo
+  motivo_desactivacion (opc.)
+}
+entity presentacion {
+  *id_presentacion : PK
+  --
+  id_producto : FK
+  descripcion
+}
+entity precio {
+  *id_presentacion : PK, FK
+  *id_tipo : PK, FK
+  --
+  precio
+}
+}
+package "D4 Pedidos · D8 Entregas" #F6EEFA {
+entity pedido {
+  *folio : PK
+  --
+  id_cliente : FK
+  id_usuario_registro : FK
+  id_ruta : FK (opc.)
+  fecha_registro
+  fecha_entrega
+  hora_entrega
+  estado
+  motivo_cancelacion (opc.)
+}
+entity partida {
+  *folio : PK, FK
+  *id_presentacion : PK, FK
+  --
+  cantidad
+  precio_unitario
+}
+entity autorizacion {
+  *id_autorizacion : PK
+  --
+  folio : FK
+  id_usuario : FK
+  tipo
+  fecha_hora
+}
+entity ruta {
+  *id_ruta : PK
+  --
+  id_repartidor : FK
+  fecha
+}
+entity entrega {
+  *folio : PK, FK
+  --
+  fecha_hora
+  foto (opc.)
+  nombre_recibe (opc.)
+}
+entity rechazo {
+  *id_rechazo : PK
+  --
+  folio : FK
+  id_presentacion : FK
+  paquetes
+  motivo
+}
+}
+package "D6 Movimientos de cuenta" #FCEFEF {
+entity movimiento_cuenta {
+  *id_movimiento : PK
+  --
+  id_cliente : FK
+  folio : FK (opc.)
+  fecha
+  tipo
+  monto
+  forma_pago (opc.)
+}
+}
+package "D7 Asignaciones · D9 Liquidaciones" #EEF7F0 {
+entity asignacion {
+  *fecha : PK
+  *id_socia : PK, FK
+  *id_presentacion : PK, FK
+  --
+  paquetes
+}
+entity liquidacion {
+  *id_liquidacion : PK
+  --
+  id_socia : FK
+  semana_inicio
+  paquetes_aceptados
+  merma
+  tarifa_por_paquete
+}
+}
+package "D10 Insumos" #FFF8E5 {
+entity insumo {
+  *id_insumo : PK
+  --
+  nombre
+  unidad
+  existencia_minima
+}
+entity movimiento_insumo {
+  *id_mov_insumo : PK
+  --
+  id_insumo : FK
+  id_usuario : FK
+  fecha
+  tipo
+  cantidad
+}
+}
+entity bitacora {
+  *id_bitacora : PK
+  --
+  id_usuario : FK
+  fecha_hora
+  tabla
+  id_registro
+  accion
+}
+
+rol ||--o{ usuario
+usuario ||--o| socia
+usuario ||--o| repartidor
+zona ||--o{ repartidor
+usuario |o--o| cliente
+tipo_cliente ||--o{ cliente
+zona ||--o{ cliente
+cliente ||--o{ deposito
+producto ||--|{ presentacion
+presentacion ||--o{ precio
+tipo_cliente ||--o{ precio
+cliente ||--o{ pedido
+usuario ||--o{ pedido
+pedido ||--|{ partida
+presentacion ||--o{ partida
+pedido ||--o{ autorizacion
+usuario ||--o{ autorizacion
+repartidor ||--o{ ruta
+ruta |o--o{ pedido
+pedido ||--o| entrega
+pedido ||--o{ rechazo
+presentacion ||--o{ rechazo
+cliente ||--o{ movimiento_cuenta
+pedido |o--o{ movimiento_cuenta
+socia ||--o{ asignacion
+presentacion ||--o{ asignacion
+socia ||--o{ liquidacion
+insumo ||--o{ movimiento_insumo
+usuario ||--o{ movimiento_insumo
+usuario ||--o{ bitacora
+@enduml
