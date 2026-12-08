@@ -1,0 +1,26 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales de Office (se crean al abrir un .docx)
+~$*
+*.tmp
+
+# Editores
+.vscode/
+.idea/
+
+# Dependencias y compilados (para cuando exista el código)
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+bin/
+obj/
+dist/
+build/
+
+# Variables de entorno y credenciales
+.env
