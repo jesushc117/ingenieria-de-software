@@ -64,7 +64,7 @@ Pendiente para el Release v0.1.0 (Fase 2), cuando exista el código.
 └── docs/
     ├── entregas/      Documento del proyecto (SRS) por versión, en .docx y .pdf, y entregables de las Reviews
     ├── diagramas/     Fuentes editables de los diagramas (.puml y .dot) y sus imágenes
-    ├── prototipos/    Prototipos de media fidelidad (31 ventanas)
+    ├── prototipos/    Prototipos de media fidelidad (33 ventanas)
     ├── pruebas/       Casos de prueba de aceptación
     ├── individuales/  Tareas individuales de cada integrante
     └── antecedentes/  Borradores y documentos de las primeras semanas
